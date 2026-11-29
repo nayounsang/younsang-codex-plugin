@@ -1,6 +1,7 @@
 ---
 name: skill-evaluation
 description: Evaluate a Codex skill's routing accuracy and task quality with a human-approved, isolated workflow. Run only when the user explicitly invokes $younsang-codex-plugin:skill-evaluation; do not start from an implicit request to evaluate a skill.
+disable-model-invocation: true
 ---
 
 # Skill Evaluation

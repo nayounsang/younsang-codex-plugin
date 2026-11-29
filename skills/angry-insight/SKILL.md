@@ -1,6 +1,7 @@
 ---
 name: angry-insight
 description: Analyze newly collected prompts and research ways to prevent mistakes from recurring, but only when the user explicitly invokes `$angry-insight`. Do not activate from frustration, questions about Angry Insight, or mentions of previous prompts.
+disable-model-invocation: true
 ---
 
 # Angry Insight

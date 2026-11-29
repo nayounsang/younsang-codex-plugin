@@ -1,6 +1,7 @@
 ---
 name: strict-review
 description: Perform an explicit, read-only, high-recall review of a code change for concrete defects, security, performance, reachability and defense proportionality, public contract compatibility, UI accessibility, readability, maintainability, structural refactoring, semantic naming, dependency reuse candidates, and ecosystem adoption gaps.
+disable-model-invocation: true
 ---
 
 # Strict Review
