@@ -1,6 +1,6 @@
 {
   "name": "younsang-agent-plugin",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "A curated bundle of super useful agent skills for software engineering, for Codex and Claude Code.",
   "author": {
     "name": "Younsang"

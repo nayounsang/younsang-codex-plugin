@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.0](https://github.com/nayounsang/younsang-agent-plugin/compare/v0.3.0...v1.0.0) (2026-11-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* rename plugin to younsang-agent-plugin ([#52](https://github.com/nayounsang/younsang-agent-plugin/issues/52))
+
+### Features
+
+* rename plugin to younsang-agent-plugin ([#52](https://github.com/nayounsang/younsang-agent-plugin/issues/52)) ([8b84eac](https://github.com/nayounsang/younsang-agent-plugin/commit/8b84eac1d01f853b1f71a9cd543857f8ade81aa9))
+* support Claude Code alongside Codex ([#50](https://github.com/nayounsang/younsang-agent-plugin/issues/50)) ([fe93892](https://github.com/nayounsang/younsang-agent-plugin/commit/fe938926895634d166fff88f5f46157a99093a57))
+
 ## [0.3.0](https://github.com/nayounsang/younsang-agent-plugin/compare/v0.2.0...v0.3.0) (2026-10-09)
 
 
