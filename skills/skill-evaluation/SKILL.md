@@ -1,6 +1,6 @@
 ---
 name: skill-evaluation
-description: Evaluate a Codex skill's routing accuracy and task quality with a human-approved, isolated workflow. Run only when the user explicitly invokes $younsang-codex-plugin:skill-evaluation; do not start from an implicit request to evaluate a skill.
+description: Evaluate a Codex skill's routing accuracy and task quality with a human-approved, isolated workflow. Run only when the user explicitly invokes the skill-evaluation skill; do not start from an implicit request to evaluate a skill.
 disable-model-invocation: true
 ---
 
@@ -10,9 +10,7 @@ Evaluate the target skill's trigger behavior and task outcomes as separate dimen
 
 ## Invocation
 
-Run this workflow only when the user explicitly invokes `$younsang-codex-plugin:skill-evaluation`. Do not start it from a natural-language request to evaluate a skill alone.
-
-In Claude Code, follow [the Claude Code provider note](providers/claude.md) first; dynamic runs are Codex-only for now.
+Run this workflow only when the user explicitly invokes the `skill-evaluation` skill. Do not start it from a natural-language request to evaluate a skill alone. Read the provider note for the host agent first: [Codex](providers/codex.md) or [Claude Code](providers/claude.md).
 
 ## Boundaries
 

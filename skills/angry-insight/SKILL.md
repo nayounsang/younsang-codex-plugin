@@ -21,9 +21,9 @@ Entries from earlier versions are moved into the new project-scoped directory at
 
 ## Hook Trust and Data Deletion
 
-- When the user reviews and trusts the `UserPromptSubmit` hook in `/hooks`, collection begins with the next prompt. Ask them to review and trust the `SessionStart` hook as well, since it provides paths needed by the skill and performs expiration cleanup. No separate activation command or collection settings file is needed.
-- To stop collection, the user can disable or untrust the hook in `/hooks`. Existing queued prompts and reports remain.
-- If the user asks to delete Angry Insight data, run `python3 "<helper path>" --data-dir "<data directory>" clear`. This deletes queued prompts and saved cases for all projects. If the hooks remain trusted, future prompts will still be collected. This does not delete host agent conversation history files.
+- Collection begins with the next prompt once the `UserPromptSubmit` hook is active. The `SessionStart` hook must be active as well, since it provides paths needed by the skill and performs expiration cleanup. No separate activation command or collection settings file is needed.
+- How hooks are activated and how collection is stopped differ by host agent; follow the provider note: [Codex](providers/codex.md) or [Claude Code](providers/claude.md). Stopping collection keeps existing queued prompts and reports.
+- If the user asks to delete Angry Insight data, run `python3 "<helper path>" --data-dir "<data directory>" clear`. This deletes queued prompts and saved cases for all projects. If the hooks remain active, future prompts will still be collected. This does not delete host agent conversation history files.
 - Do not stop or change collection just because the user invokes the `angry-insight` skill or asks about the feature.
 
 ## Analyze Pending Prompts
