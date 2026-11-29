@@ -40,6 +40,12 @@ Claude Code에서 marketplace를 등록하고 플러그인을 설치합니다.
 
 설치 후 새 Claude Code 세션을 시작하면 `/younsang-codex-plugin:<skill>` 형태로 스킬을 쓸 수 있습니다. `skill-evaluation`의 동적 실행은 아직 Codex 전용입니다.
 
+이후 업데이트할 때는 다음 명령을 실행한 뒤 새 세션을 시작하세요.
+
+```text
+/plugin marketplace update younsang-codex-plugins
+```
+
 ## 프로젝트 범위로 설치 (Codex)
 
 특정 프로젝트에서만 플러그인을 사용하려면 대상 프로젝트에 로컬 marketplace 항목을 추가합니다.
@@ -144,7 +150,7 @@ Codex가 더 이상 바보같은 행동을 하지 말도록 유효한 잡도리�
 빡침을 표현하고 멋진 Agent로 직접 만들어보세요. ~~AI Agent 교육들을 필요가 없어질수도~~ 
 
 - Codex에 보낸 프롬프트를 로컬에 수집합니다. 이 프롬프트들을 분석해 불만 사례 데이터를 얻습니다.
-- 분석은 사용자가 `angry-insight` 스킬을 명시적으로 실행할 때(Codex `$angry-insight`, Claude Code `/angry-insight`) 시작됩니다.
+- 분석은 사용자가 `angry-insight` 스킬을 명시적으로 실행할 때(Codex `$angry-insight`, Claude Code `/younsang-codex-plugin:angry-insight`) 시작됩니다.
 - 사례에 맞는 자료(Codex·Anthropic 공식 자료, Hacker News, GitHub, npm 등)를 조사해 해결책과 실행 가이드를 제안합니다. 적용 가능한 기존 해결책이 없으면 AI 생성 아이디어로 표시합니다.
 - 자세한 것은 [`docs/angry-insight.md`](docs/angry-insight.md)를 참고하세요.
 

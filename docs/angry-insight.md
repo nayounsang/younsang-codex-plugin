@@ -9,13 +9,13 @@
 시간하고 토큰 다 날렸네 같은 말 몇 번을 쳐해야 알아듣는 거야?
 ```
 
-Codex가 요청을 놓치거나 같은 실수를 반복해 답답했던 경험을 다음 작업의 개선으로 연결하고 싶을 때 사용합니다. 이 스킬은 사용자가 `$angry-insight`를 명시적으로 실행했을 때만 분석을 시작합니다. 불만 표현이나 Angry Insight에 관한 질문만으로는 대기 프롬프트를 분석하거나 사례 데이터를 바꾸지 않습니다.
+에이전트(Codex 또는 Claude Code)가 요청을 놓치거나 같은 실수를 반복해 답답했던 경험을 다음 작업의 개선으로 연결하고 싶을 때 사용합니다. 이 스킬은 사용자가 스킬을 명시적으로 실행했을 때만 분석을 시작합니다. 불만 표현이나 Angry Insight에 관한 질문만으로는 대기 프롬프트를 분석하거나 사례 데이터를 바꾸지 않습니다.
 
 ## 2. 시작하기
 
 1. 플러그인을 설치하고 `/hooks`를 실행합니다.
 2. Angry Insight의 프롬프트 수집(`UserPromptSubmit`) 및 세션 준비(`SessionStart`) 훅을 검토하고 신뢰한 뒤 새 세션을 시작합니다. Claude Code에서는 `/plugin`에서 플러그인이 활성화되어 있는지도 확인합니다.
-3. 작업 중 불만이 생긴 뒤, 해당 프로젝트에서 `$angry-insight`(Codex) 또는 `/angry-insight`(Claude Code)를 실행합니다.
+3. 작업 중 불만이 생긴 뒤, 해당 프로젝트에서 `$angry-insight`(Codex) 또는 `/younsang-codex-plugin:angry-insight`(Claude Code)를 실행합니다.
 
 Claude Code의 프롬프트 훅에는 turn ID가 없어서, 직전 답변은 프롬프트 텍스트와 수집 시각으로 대화 기록에서 찾습니다. 같은 문장을 짧은 간격으로 반복해 보내면 다른 위치를 찾을 수 있습니다. 런타임별 세부 차이는 [`providers/claude.md`](../skills/angry-insight/providers/claude.md)와 [`providers/codex.md`](../skills/angry-insight/providers/codex.md)를 참고하세요.
 
@@ -25,7 +25,7 @@ Claude Code의 프롬프트 훅에는 turn ID가 없어서, 직전 답변은 프
 
 불만 사례마다 개선안을 확인할 수 있습니다.
 
-- 어떤 일이 있었고 Codex가 무엇을 놓쳤는지에 대한 요약
+- 어떤 일이 있었고 에이전트가 무엇을 놓쳤는지에 대한 요약
 - 상황에 맞는 해결책과 각 방법의 적용 범위
 - 권고하는 방법과 바로 적용할 지침·설정·절차
 - 제안의 근거가 되는 참고 링크와 적용 범위·한계
@@ -77,14 +77,14 @@ Claude Code의 프롬프트 훅에는 turn ID가 없어서, 직전 답변은 프
 ```mermaid
 sequenceDiagram
     actor User as 사용자
-    participant Hook as Codex 훅
+    participant Hook as 에이전트 훅
     participant Local as 로컬 저장소
     participant Skill as Angry Insight
     participant Analysts as 분석 sub-agent들
     participant Researchers as 조사 sub-agent들
 
     User->>Hook: /hooks에서 훅을 검토하고 신뢰
-    loop Codex 작업 중
+    loop 에이전트 작업 중
         User->>Hook: 프롬프트 입력
         Hook->>Local: 프로젝트별로 로컬 수집
     end
@@ -122,15 +122,15 @@ sequenceDiagram
 
 - 다시 하거나 고치라는 요구, 특히 반복되거나 강조된 정정 표현
 - 같은 실수를 반복했다거나, 지시를 무시했거나, 요청한 일을 하지 않았다는 지적
-- Codex의 답변을 향한 답답함·분노·실망, 부정적 평가, 수사적 반문 또는 욕설
-- Codex 때문에 시간이나 노력을 낭비했거나 같은 말을 반복해야 했다는 호소
+- 에이전트의 답변을 향한 답답함·분노·실망, 부정적 평가, 수사적 반문 또는 욕설
+- 에이전트 때문에 시간이나 노력을 낭비했거나 같은 말을 반복해야 했다는 호소
 
 인용된 표현이거나 다른 대상을 향한 말이면 그 자체만으로 불만으로 보지 않습니다.
 
 ## 5. 데이터 생명 주기와 민감정보
 
 - 분석 대기 중인 프롬프트는 로컬에 최대 30일간 보관됩니다.
-- 분석을 실행하면 분류를 위해 프롬프트 원문과 찾을 수 있는 직전 Codex 답변이 현재 Codex 모델의 문맥에 포함됩니다.
+- 분석을 실행하면 분류를 위해 프롬프트 원문과 찾을 수 있는 직전 에이전트 답변이 현재 에이전트 모델의 문맥에 포함됩니다.
 - 웹 검색에는 민감 정보를 정제한 사례 요약만 사용합니다.
 - 불만으로 분류된 사례의 요약·조사 보고서와 프로젝트·시각 정보는 삭제를 요청할 때까지 로컬에 보관합니다.
 - 불만이 아닌 메시지는 분석 후 저장하지 않습니다.

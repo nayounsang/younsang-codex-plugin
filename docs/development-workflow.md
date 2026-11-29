@@ -40,9 +40,11 @@
    기존 `validate_plugin` 실행과 최종 diff 검토 절차는 문서 변경만
    포함된 작업에서도 유지한다.
 
-8. marketplace를 사용하는 경우 marketplace 파일을 직접 편집하지 않고,
-   `plugin-creator`가 제공하는 scaffold/update 흐름을 사용한다. 플러그인
-   manifest나 스킬 구조가 바뀌면 새 Codex thread에서 동작을 확인한다.
+8. Codex marketplace(`.agents/plugins/marketplace.json`)는 직접 편집하지 않고,
+   `plugin-creator`가 제공하는 scaffold/update 흐름을 사용한다. Claude Code
+   marketplace(`.claude-plugin/marketplace.json`)는 직접 편집한 뒤
+   `claude plugin validate .`로 확인한다. 플러그인 manifest나 스킬 구조가
+   바뀌면 새 Codex thread와 새 Claude Code 세션에서 동작을 확인한다.
 
 ## 릴리즈
 
