@@ -9,7 +9,7 @@ Keep explicit invocation and automatic routing in separate cases. The `When` cla
 Example:
 
 ```markdown
-- When `$younsang-codex-plugin:api-scenario-forge` is explicitly invoked, Codex invokes `api-scenario-forge`; record this separately from automatic-routing results.
+- When `$younsang-agent-plugin:api-scenario-forge` is explicitly invoked, Codex invokes `api-scenario-forge`; record this separately from automatic-routing results.
 ```
 
 ## Task quality set

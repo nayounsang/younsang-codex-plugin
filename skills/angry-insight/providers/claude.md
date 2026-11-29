@@ -1,6 +1,6 @@
 # Angry Insight — Claude Code
 
-- Invocation: `/younsang-codex-plugin:angry-insight`.
+- Invocation: `/younsang-agent-plugin:angry-insight`.
 - Hooks: `hooks/hooks.json`, run with `--runtime claude`. Hook processes receive `CLAUDE_PLUGIN_ROOT` and `CLAUDE_PLUGIN_DATA`.
 - Activation: plugin hooks run once the plugin is installed and enabled; the `/hooks` menu only shows them and cannot enable or disable individual hooks.
 - Stopping collection: Claude Code cannot disable a single plugin hook. Offer the two options and their tradeoffs: disable the plugin with `/plugin` (also removes its skills), or set `"disableAllHooks": true` in Claude Code settings (also stops every other hook). Do not edit settings without the user's approval.
