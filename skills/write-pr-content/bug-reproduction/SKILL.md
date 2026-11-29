@@ -5,7 +5,7 @@ description: Reconstruct evidence-backed bug reproduction steps for an underspec
 
 # Bug Reproduction
 
-Use `$bug-reproduction` only for a bug fix whose issue or PR description does
+Use the `bug-reproduction` skill only for a bug fix whose issue or PR description does
 not already clearly specify actor, setup, action, actual result, and expected
 result. When all five are already clear, do not run this skill and return
 `None`. If the issue is underspecified but the changed regression test,

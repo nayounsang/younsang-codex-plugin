@@ -5,7 +5,7 @@ description: Format evidence-backed performance results with only the software, 
 
 # Benchmark Results
 
-Use `$benchmark-results` only for a performance change or when benchmark input
+Use the `benchmark-results` skill only for a performance change or when benchmark input
 was explicitly provided for the change. If the change has no performance
 intent, or the inputs do not contain measured environment, workload, baseline,
 and after values sufficient to calculate the delta, return exactly `None`.

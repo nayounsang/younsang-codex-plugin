@@ -12,6 +12,8 @@ Evaluate the target skill's trigger behavior and task outcomes as separate dimen
 
 Run this workflow only when the user explicitly invokes `$younsang-codex-plugin:skill-evaluation`. Do not start it from a natural-language request to evaluate a skill alone.
 
+In Claude Code, follow [the Claude Code provider note](providers/claude.md) first; dynamic runs are Codex-only for now.
+
 ## Boundaries
 
 - Do not edit the target skill or its source files as part of an evaluation. If the user asks for improvements, report findings first and make edits only as a separate, requested task.

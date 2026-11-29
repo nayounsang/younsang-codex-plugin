@@ -5,7 +5,7 @@ description: Return a pull request Markdown fragment of related references that 
 
 # Reference Links
 
-Use `$reference-links` only when the work actually consulted a related issue,
+Use the `reference-links` skill only when the work actually consulted a related issue,
 existing pull request, GitHub documentation, RFC, or relevant article. Exclude
 the issue or ticket directly being resolved. If there are no qualifying
 references, return exactly `None`.
