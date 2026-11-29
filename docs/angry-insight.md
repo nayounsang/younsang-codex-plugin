@@ -13,8 +13,9 @@
 
 ## 2. 시작하기
 
-1. 플러그인을 설치하고 `/hooks`를 실행합니다.
-2. Angry Insight의 프롬프트 수집(`UserPromptSubmit`) 및 세션 준비(`SessionStart`) 훅을 검토하고 신뢰한 뒤 새 세션을 시작합니다. Claude Code에서는 `/plugin`에서 플러그인이 활성화되어 있는지도 확인합니다.
+1. 플러그인을 설치하고 프롬프트 수집(`UserPromptSubmit`)·세션 준비(`SessionStart`) 훅을 활성화한 뒤 새 세션을 시작합니다.
+   - Codex: `/hooks`에서 두 훅을 검토하고 신뢰합니다.
+   - Claude Code: 플러그인을 설치하고 활성화하면 훅이 바로 동작합니다. `/hooks`는 확인용이며 개별 훅을 켜거나 끌 수 없습니다.
 3. 작업 중 불만이 생긴 뒤, 해당 프로젝트에서 `$angry-insight`(Codex) 또는 `/younsang-codex-plugin:angry-insight`(Claude Code)를 실행합니다.
 
 Claude Code의 프롬프트 훅에는 turn ID가 없어서, 직전 답변은 프롬프트 텍스트와 수집 시각으로 대화 기록에서 찾습니다. 같은 문장을 짧은 간격으로 반복해 보내면 다른 위치를 찾을 수 있습니다. 런타임별 세부 차이는 [`providers/claude.md`](../skills/angry-insight/providers/claude.md)와 [`providers/codex.md`](../skills/angry-insight/providers/codex.md)를 참고하세요.
@@ -134,4 +135,4 @@ sequenceDiagram
 - 웹 검색에는 민감 정보를 정제한 사례 요약만 사용합니다.
 - 불만으로 분류된 사례의 요약·조사 보고서와 프로젝트·시각 정보는 삭제를 요청할 때까지 로컬에 보관합니다.
 - 불만이 아닌 메시지는 분석 후 저장하지 않습니다.
-- 삭제 후에도 훅을 신뢰한 상태라면 새 프롬프트는 계속 수집됩니다. 수집 중지하려면 `UserPromptSubmit` 훅의 신뢰를 해제하거나 비활성화해주세요.
+- 삭제 후에도 훅을 신뢰한 상태라면 새 프롬프트는 계속 수집됩니다. 수집을 중지하려면 Codex에서는 `/hooks`에서 `UserPromptSubmit` 훅의 신뢰를 해제하거나 비활성화하세요. Claude Code는 플러그인 훅을 하나만 끌 수 없으므로 `/plugin`에서 플러그인을 비활성화(스킬도 함께 꺼짐)하거나 설정에 `"disableAllHooks": true`(다른 훅도 모두 꺼짐)를 추가하세요.
