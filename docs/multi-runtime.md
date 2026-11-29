@@ -13,7 +13,7 @@
 | 스킬 본문 | `skills/<name>/SKILL.md` | `skills/<name>/providers/codex.md` | `skills/<name>/providers/claude.md` |
 | 스킬 metadata | `SKILL.md`의 `name`, `description` | `skills/<name>/agents/openai.yaml` | `SKILL.md` frontmatter의 Claude 전용 키 (예: `disable-model-invocation`) |
 | hooks | 훅이 실행하는 스크립트의 코어 | `hooks/codex-hooks.json` (`${PLUGIN_ROOT}`, `--runtime codex`) | `hooks/hooks.json` (`${CLAUDE_PLUGIN_ROOT}`, `--runtime claude`) |
-| 스크립트 | 예: `angry-insight/scripts/queue.py` | 예: `scripts/adapters/codex.py` | 예: `scripts/adapters/claude.py` |
+| 스크립트 | 예: `skills/angry-insight/scripts/queue.py` | 예: `skills/angry-insight/scripts/adapters/codex.py` | 예: `skills/angry-insight/scripts/adapters/claude.py` |
 | MCP | `.mcp.json` (공유) | — | — |
 
 ## 스킬 본문 규칙
@@ -49,3 +49,9 @@
 - Claude Code의 `UserPromptSubmit` 훅에는 `turn_id`가 없습니다. 그래서
   `angry-insight`는 프롬프트 텍스트와 수집 시각으로 대화 기록 위치를 찾고,
   같은 세션의 중복 수집 병합은 건너뜁니다.
+- Claude Code는 `skills/<name>/SKILL.md` 한 단계만 자동으로 찾습니다.
+  `skills/write-pr-content/<child>/`처럼 중첩된 스킬은
+  `.claude-plugin/plugin.json`의 `skills` 배열에 디렉터리를 하나씩 등록해야
+  합니다. 중첩 스킬을 추가하거나 삭제할 때 이 배열도 함께 고치고,
+  `claude --plugin-dir . plugin details younsang-codex-plugin`으로 인식된 스킬
+  목록을 확인합니다.
