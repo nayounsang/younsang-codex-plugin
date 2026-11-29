@@ -5,7 +5,7 @@ description: Write a pull request Markdown fragment describing observable functi
 
 # Functional Change Spec
 
-Use `$functional-change-spec` when a change has tests and a diff from which
+Use the `functional-change-spec` skill when a change has tests and a diff from which
 observable behavior can be established. Do not activate this skill when the
 behavior is only inferred from intent, comments, or an unverified issue
 description. If the trigger is not satisfied, return exactly `None`.

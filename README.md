@@ -1,8 +1,9 @@
 # Younsang Codex Plugin
 
-> 주의: MacOS M1 + Codex CLI에서 동작하는 것이 전제합니다. 다른 환경은 동작 여부를 모르며, 호환할 계획도 없습니다.(제가 디바이스를 바꾸는게 아니면)
+> 주의: MacOS M1 + Codex CLI 또는 Claude Code에서 동작하는 것을 전제로 합니다. 다른 환경은 동작 여부를 모르며, 호환할 계획도 없습니다.(제가 디바이스를 바꾸는게 아니면)
 
-nayounsang이 Codex CLI와 개발할 때 사용하는 유틸리티 모음입니다.
+nayounsang이 Codex CLI·Claude Code와 개발할 때 사용하는 유틸리티 모음입니다.
+두 런타임을 함께 지원하는 구조는 [Codex · Claude Code 동시 지원 구조](docs/multi-runtime.md)를 참조하세요.
 
 스킬별 설명과 사용 방법은 [docs](docs/)를 참조하세요.
 개발 및 추가 작업 절차는 [개발 워크플로우](docs/development-workflow.md)를
@@ -28,7 +29,24 @@ codex plugin add younsang-codex-plugin@younsang-codex-plugins
 codex plugin marketplace upgrade younsang-codex-plugins
 ```
 
-## 프로젝트 범위로 설치
+## Claude Code에 설치
+
+Claude Code에서 marketplace를 등록하고 플러그인을 설치합니다.
+
+```text
+/plugin marketplace add nayounsang/younsang-codex-plugin
+/plugin install younsang-codex-plugin@younsang-codex-plugins
+```
+
+설치 후 새 Claude Code 세션을 시작하면 `/younsang-codex-plugin:<skill>` 형태로 스킬을 쓸 수 있습니다. `skill-evaluation`의 동적 실행은 아직 Codex 전용입니다.
+
+이후 업데이트할 때는 다음 명령을 실행한 뒤 새 세션을 시작하세요.
+
+```text
+/plugin marketplace update younsang-codex-plugins
+```
+
+## 프로젝트 범위로 설치 (Codex)
 
 특정 프로젝트에서만 플러그인을 사용하려면 대상 프로젝트에 로컬 marketplace 항목을 추가합니다.
 
@@ -131,8 +149,8 @@ npx @codex-complex-prompt/cli-bridge hook install
 Codex가 더 이상 바보같은 행동을 하지 말도록 유효한 잡도리를 하세요.
 빡침을 표현하고 멋진 Agent로 직접 만들어보세요. ~~AI Agent 교육들을 필요가 없어질수도~~ 
 
-- Codex에 보낸 프롬프트를 로컬에 수집합니다. 이 프롬프트들을 분석해 불만 사례 데이터를 얻습니다.
-- 분석은 사용자가 `$angry-insight`를 명시적으로 실행할 때 시작됩니다.
+- 훅이 활성화되면 Codex 또는 Claude Code에 보낸 프롬프트를 스킬 실행 전부터 로컬에 수집합니다. 이 프롬프트들을 분석해 불만 사례 데이터를 얻습니다.
+- 분석은 사용자가 `angry-insight` 스킬을 명시적으로 실행할 때(Codex `$angry-insight`, Claude Code `/younsang-codex-plugin:angry-insight`) 시작됩니다.
 - 사례에 맞는 자료(Codex·Anthropic 공식 자료, Hacker News, GitHub, npm 등)를 조사해 해결책과 실행 가이드를 제안합니다. 적용 가능한 기존 해결책이 없으면 AI 생성 아이디어로 표시합니다.
 - 자세한 것은 [`docs/angry-insight.md`](docs/angry-insight.md)를 참고하세요.
 
@@ -159,8 +177,8 @@ codex plugin add ui-ux-pro-max@younsang-codex-plugins
 
 ### [Plannotator](https://plannotator.ai/)
 
-`install-plannotator` 스킬로 Plannotator를 설치하고 Codex 연동을 설정합니다.
+`install-plannotator` 스킬로 Plannotator를 설치하고 사용 중인 에이전트(Codex 또는 Claude Code) 연동을 설정합니다.
 
 - `$install-plannotator`를 요청하면 공식 설치 스크립트를 실행합니다.
-- 설치 프로그램이 Codex 연동도 설정하므로 별도 설정은 필요 없습니다.
+- 설치 프로그램이 에이전트 연동도 설정하므로 별도 설정은 필요 없습니다.
 - 공식 설치 문서를 따라 직접 설치하는 방법도 권장합니다. ~~소개의 목적으로 플러그인에 포함한거지, 그냥 문서보고 직접 설치해주세요...ㅋㅋ~~

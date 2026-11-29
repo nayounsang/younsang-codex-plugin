@@ -1,11 +1,12 @@
 ---
 name: strict-review
 description: Perform an explicit, read-only, high-recall review of a code change for concrete defects, security, performance, reachability and defense proportionality, public contract compatibility, UI accessibility, readability, maintainability, structural refactoring, semantic naming, dependency reuse candidates, and ecosystem adoption gaps.
+disable-model-invocation: true
 ---
 
 # Strict Review
 
-Review the requested change directly and return evidence-backed issues the author would likely fix. This is an explicit-only review skill: do not use it unless the user invokes `$strict-review`.
+Review the requested change directly and return evidence-backed issues the author would likely fix. This is an explicit-only review skill: do not use it unless the user explicitly invokes the `strict-review` skill.
 
 Do not modify files, create commits, push branches, post review comments, or apply fixes. Read-only specialist fan-out is allowed when a delegation mechanism is available; do not delegate the final synthesis or any external side effect.
 
@@ -20,7 +21,7 @@ Read these references before reviewing:
 
 ## Review workflow
 
-1. Read applicable `AGENTS.md` instructions and establish the actual review range. For a base-branch review, resolve the comparison branch's upstream when it exists and is ahead; otherwise use the local branch. Run `git merge-base HEAD <comparison-ref>` and inspect the diff from that merge base. Inspect surrounding code, callers, consumers, tests, and affected boundaries rather than relying on the diff alone. Assume the repository's pre-review validation gate for lint, typecheck, build, and test has already passed; do not require caller or CI evidence and do not run or replace those checks here. If the review context explicitly reports a failed prerequisite, stop and report the unmet prerequisite.
+1. Read applicable project instruction files (`AGENTS.md`, `CLAUDE.md`) and establish the actual review range. For a base-branch review, resolve the comparison branch's upstream when it exists and is ahead; otherwise use the local branch. Run `git merge-base HEAD <comparison-ref>` and inspect the diff from that merge base. Inspect surrounding code, callers, consumers, tests, and affected boundaries rather than relying on the diff alone. Assume the repository's pre-review validation gate for lint, typecheck, build, and test has already passed; do not require caller or CI evidence and do not run or replace those checks here. If the review context explicitly reports a failed prerequisite, stop and report the unmet prerequisite.
 2. Build one pinned, shared review manifest before specialist work. Record changed files and symbols, callers, consumers, external boundaries, relevant tests, changed public contracts, affected accessibility surfaces, repository vocabulary, selected specialists, dependency-search scope, and omitted context with reasons.
 3. Dispatch all core reviewers in parallel: behavior/correctness, security, performance, reachability/defense proportionality, readability/maintainability, architecture/refactoring, and semantic naming/domain model. The reachability reviewer traces value origins, supported entry paths, invariants, duplicate guards, fallbacks, and whether each defense protects a demonstrated boundary. Triage must not disable a core reviewer; it only controls context depth, tool budget, and additional specialist reviewers.
 4. Dispatch conditional specialists in parallel when the manifest detects relevant scope. Activate the test-quality reviewer only when test files or test-support files are in scope. Activate the public contract compatibility reviewer when a public API/export, CLI contract, user setting/schema, stored format, or plugin/hook boundary changes. Activate the UI accessibility reviewer when UI code changes; for visual-only changes, inspect only accessibility behavior that the change could affect. Activate the dependency/implementation candidate reviewer for changed production logic that implements reusable capabilities. Activate the ecosystem/adoption reviewer for new or newly used frameworks, libraries, plugins, adapters, or framework-specific configuration. Other domain specialists may still be selected for database, concurrency, or deployment/configuration scope.

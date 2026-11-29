@@ -5,7 +5,7 @@ description: Add a pull request Markdown screenshot fragment for a UI change, or
 
 # Visual Evidence
 
-Use `$visual-evidence` only for a UI change. Before capturing, inspect the
+Use the `visual-evidence` skill only for a UI change. Before capturing, inspect the
 tools and task context available in the current session and determine whether
 they provide a complete path to the requested evidence. Do not assume a browser
 runtime is required: the target may be a browser, desktop app, or another UI
@@ -43,7 +43,7 @@ as if a capture attempt succeeded, and never claim a screenshot or path exists
 when it does not. In this case, return a concise status message instead of a PR
 artifact fragment.
 
-Read the changed repository's `AGENTS.md` before operating its UI. Follow its
+Read the changed repository's project instruction files (`AGENTS.md`, `CLAUDE.md`) before operating its UI. Follow its
 instructions for the selected target and workflow. When using a browser, use
 the repository's documented browser workflow when one exists. Keep required
 permissions and runtime access as hard prerequisites; do not infer access from

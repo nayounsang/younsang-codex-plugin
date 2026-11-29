@@ -7,8 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${PLUGIN_ROOT}/skills/angry-insight/scripts/queue.py\" session-start",
-            "commandWindows": "py -3 \"${PLUGIN_ROOT}/skills/angry-insight/scripts/queue.py\" session-start",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/angry-insight/scripts/queue.py\" --runtime claude session-start",
             "timeout": 5
           }
         ]
@@ -19,8 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${PLUGIN_ROOT}/skills/angry-insight/scripts/queue.py\" capture",
-            "commandWindows": "py -3 \"${PLUGIN_ROOT}/skills/angry-insight/scripts/queue.py\" capture",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/angry-insight/scripts/queue.py\" --runtime claude capture",
             "timeout": 5
           }
         ]

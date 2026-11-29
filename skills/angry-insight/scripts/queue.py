@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Project-partitioned local prompt queue for the trusted angry-insight hook."""
+"""Project-partitioned local prompt queue for the trusted angry-insight hook.
+
+Runtime-neutral core. Host-specific behavior lives in ``adapters/``.
+"""
 
 from __future__ import annotations
 
@@ -16,13 +19,20 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+import adapters
+
 RETENTION = dt.timedelta(days=30)
 
 
+SELECTED_RUNTIME: str | None = None
+
+
 def data_root() -> Path:
-    value = os.environ.get("PLUGIN_DATA") or os.environ.get("CLAUDE_PLUGIN_DATA")
+    # Prefer the selected runtime's variable: hooks may inherit the other runtime's env.
+    names = adapters.env_names("data", prefer=SELECTED_RUNTIME)
+    value = next((os.environ[name] for name in names if os.environ.get(name)), None)
     if not value:
-        raise RuntimeError("PLUGIN_DATA is unavailable; this plugin hook must run from Codex.")
+        raise RuntimeError("Plugin data directory is unavailable; run from a plugin hook or pass --data-dir.")
     return Path(value).expanduser()
 
 
@@ -156,17 +166,17 @@ def validate_event_id(event_id: str) -> None:
         raise RuntimeError("Invalid event ID.")
 
 
-def capture() -> None:
+def capture(runtime: str | None) -> None:
     try:
         event = json.load(sys.stdin)
         if not isinstance(event, dict):
             return
         prompt = event.get("prompt")
-        session_id = event.get("session_id")
-        turn_id = event.get("turn_id")
         if not isinstance(prompt, str) or not prompt.strip():
             return
-        if not isinstance(session_id, str) or not isinstance(turn_id, str):
+        adapter = adapters.get(runtime)
+        identity = adapter.normalize_prompt_event(event)
+        if identity is None:
             return
 
         root = data_root()
@@ -179,8 +189,9 @@ def capture() -> None:
         record = {
             "event_id": event_id,
             "project_root": current_project,
-            "session_id": session_id,
-            "turn_id": turn_id,
+            "runtime": adapter.NAME,
+            "session_id": identity["session_id"],
+            "turn_id": identity["turn_id"],
             "captured_at": timestamp(),
             "prompt_text": prompt,
             "transcript_path": event.get("transcript_path") if isinstance(event.get("transcript_path"), str) else None,
@@ -194,60 +205,6 @@ def capture() -> None:
         print(f"angry-insight capture skipped: {type(exc).__name__}", file=sys.stderr)
 
 
-def extract_text(content: Any) -> str:
-    if isinstance(content, str):
-        return content
-    if isinstance(content, list):
-        parts: list[str] = []
-        for item in content:
-            if isinstance(item, str):
-                parts.append(item)
-            elif isinstance(item, dict):
-                value = item.get("text")
-                if isinstance(value, str):
-                    parts.append(value)
-        return "\n".join(part for part in parts if part)
-    if isinstance(content, dict):
-        return extract_text(content.get("text"))
-    return ""
-
-
-def transcript_messages(path: Path) -> list[tuple[str, str, str | None]]:
-    """Read common transcript message shapes; format is intentionally best-effort."""
-    messages: list[tuple[str, str, str | None]] = []
-    try:
-        with path.open(encoding="utf-8") as stream:
-            for line in stream:
-                try:
-                    entry = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                if not isinstance(entry, dict):
-                    continue
-                payload = entry.get("payload") if isinstance(entry.get("payload"), dict) else entry
-                role = payload.get("role")
-                if payload.get("type") == "message" and isinstance(payload.get("role"), str):
-                    role = payload["role"]
-                if role not in {"user", "assistant"}:
-                    item_type = payload.get("type") or entry.get("type")
-                    if item_type in {"user_message", "userMessage"}:
-                        role = "user"
-                    elif item_type in {"assistant_message", "assistantMessage"}:
-                        role = "assistant"
-                if role not in {"user", "assistant"}:
-                    continue
-                text = extract_text(payload.get("content"))
-                if not text and isinstance(payload.get("message"), dict):
-                    text = extract_text(payload["message"].get("content"))
-                if not text:
-                    text = extract_text(payload.get("text"))
-                if text:
-                    messages.append((role, text, payload.get("turn_id") if isinstance(payload.get("turn_id"), str) else None))
-    except (OSError, UnicodeError):
-        return []
-    return messages
-
-
 def inspect(event_id: str) -> None:
     validate_event_id(event_id)
     root = data_root()
@@ -259,23 +216,18 @@ def inspect(event_id: str) -> None:
     require_current_project(record, current_project)
 
     transcript_path = record.get("transcript_path")
-    messages = transcript_messages(Path(transcript_path)) if isinstance(transcript_path, str) else []
-    event_turn_id = record.get("turn_id")
-    matching_user_indices = [
-        index
-        for index, (role, _, turn_id) in enumerate(messages)
-        if role == "user" and event_turn_id is not None and turn_id == event_turn_id
-    ]
-    anchor = matching_user_indices[0] if len(matching_user_indices) == 1 else None
-    candidates = messages[:anchor] if anchor is not None else messages
-    previous = next((text for role, text, _ in reversed(candidates) if role == "assistant"), None)
+    previous, matched = None, False
+    if isinstance(transcript_path, str):
+        # Records written before adapters existed have no runtime; they came from Codex.
+        adapter = adapters.get(record.get("runtime"))
+        previous, matched = adapter.previous_response(record, Path(transcript_path))
     output = {
         "event_id": event_id,
         "project_root": record.get("project_root"),
         "captured_at": record.get("captured_at"),
         "prompt_text": record.get("prompt_text", ""),
         "previous_assistant_response": previous,
-        "transcript_match": anchor is not None,
+        "transcript_match": matched,
     }
     print(json.dumps(output, ensure_ascii=False))
 
@@ -377,13 +329,12 @@ def expire(_: argparse.Namespace) -> None:
     print(json.dumps({"expired_files": removed}))
 
 
-def session_start(_: argparse.Namespace) -> None:
+def session_start(args: argparse.Namespace) -> None:
     root = data_root()
     migrate_legacy_pending(root)
     expire_pending(root)
-    plugin_root = os.environ.get("PLUGIN_ROOT") or os.environ.get("CLAUDE_PLUGIN_ROOT")
-    if not plugin_root:
-        plugin_root = str(Path(__file__).resolve().parents[3])
+    adapter = adapters.get(args.runtime)
+    plugin_root = os.environ.get(adapter.PLUGIN_ROOT_ENV) or str(Path(__file__).resolve().parents[3])
     helper = Path(plugin_root) / "skills" / "angry-insight" / "scripts" / "queue.py"
     context = (
         "Angry Insight helper path: " + str(helper) + "\n"
@@ -399,7 +350,8 @@ def session_start(_: argparse.Namespace) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", help="PLUGIN_DATA directory supplied by the SessionStart hook.")
+    parser.add_argument("--data-dir", help="Plugin data directory supplied by the SessionStart hook.")
+    parser.add_argument("--runtime", choices=sorted(adapters.ADAPTERS), help="Host runtime; set by the hook configuration.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("capture")
     commands.add_parser("list")
@@ -412,14 +364,17 @@ def main() -> int:
     commands.add_parser("expire")
     commands.add_parser("session-start")
     args = parser.parse_args()
+    global SELECTED_RUNTIME
+    SELECTED_RUNTIME = args.runtime
     try:
         if args.data_dir:
             data_dir = Path(args.data_dir).expanduser()
             if not data_dir.is_absolute():
                 raise RuntimeError("--data-dir must be an absolute path.")
-            os.environ["PLUGIN_DATA"] = str(data_dir)
+            for name in adapters.env_names("data"):
+                os.environ[name] = str(data_dir)
         if args.command == "capture":
-            capture()
+            capture(args.runtime)
         elif args.command == "list":
             list_pending()
         elif args.command == "inspect":

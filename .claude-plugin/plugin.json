@@ -1,0 +1,17 @@
+{
+  "name": "younsang-codex-plugin",
+  "version": "0.3.0",
+  "description": "A curated bundle of super useful agent skills for software engineering, for Codex and Claude Code.",
+  "author": {
+    "name": "Younsang"
+  },
+  "skills": [
+    "./skills/",
+    "./skills/write-pr-content/benchmark-results",
+    "./skills/write-pr-content/bug-reproduction",
+    "./skills/write-pr-content/change-diagram",
+    "./skills/write-pr-content/functional-change-spec",
+    "./skills/write-pr-content/reference-links",
+    "./skills/write-pr-content/visual-evidence"
+  ]
+}

@@ -18,11 +18,16 @@
    기존 스킬의 목적, 사용법, 동작 정책, 출력 형식 또는 참조 절차를
    변경할 때도 관련 docs와 README 요약을 같은 작업에서 갱신한다.
 
-5. 플러그인 manifest는 `.codex-plugin/plugin.json`에 유지한다. 스킬을
-   추가할 때는 특별한 manifest 변경이 필요하지 않으며, `skills` 경로가
-   전체 스킬 디렉터리를 가리키는지 확인한다.
+5. 플러그인 manifest는 Codex용 `.codex-plugin/plugin.json`과 Claude Code용
+   `.claude-plugin/plugin.json`에 유지한다. 스킬 본문은 런타임 중립으로 쓰고,
+   런타임별 내용·metadata·코드는 [동시 지원 구조](multi-runtime.md)의 어댑터
+   규칙을 따른다. 스킬을
+   추가할 때는 `skills` 경로가 전체 스킬 디렉터리를 가리키는지 확인한다.
+   중첩 스킬을 추가하거나 삭제하면 `python3 scripts/sync-claude-manifest.py`로
+   Claude manifest를 갱신한다.
 
-6. 변경 후 Codex의 내장 `validate_plugin` 검증을 실행하고, 변경된 스킬의
+6. 변경 후 Codex의 내장 `validate_plugin`과 `claude plugin validate .` 검증을
+   실행하고, 변경된 스킬의
    내부 링크, 참조 파일, 에이전트 metadata가 실제 파일과 일치하는지
    확인한 뒤 필요한 테스트나 수동 검증을 수행한다. 문서 검증에서는
    README 링크, docs 파일 경로, 스킬 내부 reference 링크도 확인한다.
@@ -36,9 +41,11 @@
    기존 `validate_plugin` 실행과 최종 diff 검토 절차는 문서 변경만
    포함된 작업에서도 유지한다.
 
-8. marketplace를 사용하는 경우 marketplace 파일을 직접 편집하지 않고,
-   `plugin-creator`가 제공하는 scaffold/update 흐름을 사용한다. 플러그인
-   manifest나 스킬 구조가 바뀌면 새 Codex thread에서 동작을 확인한다.
+8. Codex marketplace(`.agents/plugins/marketplace.json`)는 직접 편집하지 않고,
+   `plugin-creator`가 제공하는 scaffold/update 흐름을 사용한다. Claude Code
+   marketplace(`.claude-plugin/marketplace.json`)는 직접 편집한 뒤
+   `claude plugin validate .`로 확인한다. 플러그인 manifest나 스킬 구조가
+   바뀌면 새 Codex thread와 새 Claude Code 세션에서 동작을 확인한다.
 
 ## 릴리즈
 

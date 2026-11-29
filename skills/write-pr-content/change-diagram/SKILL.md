@@ -5,7 +5,7 @@ description: Create a scoped Markdown diagram of externally observable change be
 
 # Change Diagram
 
-Use `$change-diagram` only when the request names a diagram target or the
+Use the `change-diagram` skill only when the request names a diagram target or the
 issue, PR description, referenced issue or commit message, and diff together
 show an external behavior that benefits from visualization. If no such target
 or behavior can be established, return exactly `None`.
