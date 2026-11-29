@@ -1,4 +1,4 @@
-# Younsang Codex Plugin
+# Younsang Agent Plugin
 
 > 주의: MacOS M1 + Codex CLI 또는 Claude Code에서 동작하는 것을 전제로 합니다. 다른 환경은 동작 여부를 모르며, 호환할 계획도 없습니다.(제가 디바이스를 바꾸는게 아니면)
 
@@ -15,10 +15,10 @@ nayounsang이 Codex CLI·Claude Code와 개발할 때 사용하는 유틸리티 
 
 ```bash
 # 최초 1회: marketplace 등록
-codex plugin marketplace add nayounsang/younsang-codex-plugin --ref main
+codex plugin marketplace add nayounsang/younsang-agent-plugin --ref main
 
 # 플러그인 설치
-codex plugin add younsang-codex-plugin@younsang-codex-plugins
+codex plugin add younsang-agent-plugin@younsang-agent-plugins
 ```
 
 설치 후 새 Codex thread를 시작하면 플러그인의 스킬을 사용할 수 있습니다.
@@ -26,7 +26,7 @@ codex plugin add younsang-codex-plugin@younsang-codex-plugins
 이후 업데이트시 다음 명령어를 실행해주세요.
 
 ```bash
-codex plugin marketplace upgrade younsang-codex-plugins
+codex plugin marketplace upgrade younsang-agent-plugins
 ```
 
 ## Claude Code에 설치
@@ -34,16 +34,16 @@ codex plugin marketplace upgrade younsang-codex-plugins
 Claude Code에서 marketplace를 등록하고 플러그인을 설치합니다.
 
 ```text
-/plugin marketplace add nayounsang/younsang-codex-plugin
-/plugin install younsang-codex-plugin@younsang-codex-plugins
+/plugin marketplace add nayounsang/younsang-agent-plugin
+/plugin install younsang-agent-plugin@younsang-agent-plugins
 ```
 
-설치 후 새 Claude Code 세션을 시작하면 `/younsang-codex-plugin:<skill>` 형태로 스킬을 쓸 수 있습니다. `skill-evaluation`의 동적 실행은 아직 Codex 전용입니다.
+설치 후 새 Claude Code 세션을 시작하면 `/younsang-agent-plugin:<skill>` 형태로 스킬을 쓸 수 있습니다. `skill-evaluation`의 동적 실행은 아직 Codex 전용입니다.
 
 이후 업데이트할 때는 다음 명령을 실행한 뒤 새 세션을 시작하세요.
 
 ```text
-/plugin marketplace update younsang-codex-plugins
+/plugin marketplace update younsang-agent-plugins
 ```
 
 ## 프로젝트 범위로 설치 (Codex)
@@ -57,10 +57,10 @@ Claude Code에서 marketplace를 등록하고 플러그인을 설치합니다.
      "name": "marketplace-name",
      "plugins": [
        {
-         "name": "younsang-codex-plugin",
+         "name": "younsang-agent-plugin",
          "source": {
            "source": "url",
-           "url": "https://github.com/nayounsang/younsang-codex-plugin"
+           "url": "https://github.com/nayounsang/younsang-agent-plugin"
          },
          "policy": {
            "installation": "AVAILABLE",
@@ -77,7 +77,7 @@ Claude Code에서 marketplace를 등록하고 플러그인을 설치합니다.
 2. 프로젝트의 `.codex/config.toml`에 다음을 추가합니다.
 
    ```toml
-   [plugins."younsang-codex-plugin@marketplace-name"]
+   [plugins."younsang-agent-plugin@marketplace-name"]
    enabled = true
    ```
 
@@ -150,7 +150,7 @@ Codex가 더 이상 바보같은 행동을 하지 말도록 유효한 잡도리�
 빡침을 표현하고 멋진 Agent로 직접 만들어보세요. ~~AI Agent 교육들을 필요가 없어질수도~~ 
 
 - 훅이 활성화되면 Codex 또는 Claude Code에 보낸 프롬프트를 스킬 실행 전부터 로컬에 수집합니다. 이 프롬프트들을 분석해 불만 사례 데이터를 얻습니다.
-- 분석은 사용자가 `angry-insight` 스킬을 명시적으로 실행할 때(Codex `$angry-insight`, Claude Code `/younsang-codex-plugin:angry-insight`) 시작됩니다.
+- 분석은 사용자가 `angry-insight` 스킬을 명시적으로 실행할 때(Codex `$angry-insight`, Claude Code `/younsang-agent-plugin:angry-insight`) 시작됩니다.
 - 사례에 맞는 자료(Codex·Anthropic 공식 자료, Hacker News, GitHub, npm 등)를 조사해 해결책과 실행 가이드를 제안합니다. 적용 가능한 기존 해결책이 없으면 AI 생성 아이디어로 표시합니다.
 - 자세한 것은 [`docs/angry-insight.md`](docs/angry-insight.md)를 참고하세요.
 
@@ -172,7 +172,7 @@ UI UX Pro Max는 UI/UX 디자인 인텔리전스 스킬입니다.
 
 ```bash
 # marketplace가 등록된 상태여야 합니다.
-codex plugin add ui-ux-pro-max@younsang-codex-plugins
+codex plugin add ui-ux-pro-max@younsang-agent-plugins
 ```
 
 ### [Plannotator](https://plannotator.ai/)

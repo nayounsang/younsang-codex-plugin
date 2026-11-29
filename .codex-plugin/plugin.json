@@ -1,5 +1,5 @@
 {
-  "name": "younsang-codex-plugin",
+  "name": "younsang-agent-plugin",
   "version": "0.3.0",
   "description": "A curated bundle of super useful Codex skills. when working in software engineering",
   "author": {
@@ -9,7 +9,7 @@
   "mcpServers": "./.mcp.json",
   "hooks": "./hooks/codex-hooks.json",
   "interface": {
-    "displayName": "Younsang Codex Skills",
+    "displayName": "Younsang Agent Skills",
     "shortDescription": "super useful skills for Codex.",
     "longDescription": "A modular local plugin that groups independent Codex skills under one installable bundle. Each skill lives in its own directory with its own references and optional agent metadata.",
     "developerName": "Younsang",

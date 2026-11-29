@@ -16,7 +16,7 @@
 1. 플러그인을 설치하고 프롬프트 수집(`UserPromptSubmit`)·세션 준비(`SessionStart`) 훅을 활성화한 뒤 새 세션을 시작합니다.
    - Codex: `/hooks`에서 두 훅을 검토하고 신뢰합니다.
    - Claude Code: 플러그인을 설치하고 활성화하면 훅이 바로 동작합니다. `/hooks`는 확인용이며 개별 훅을 켜거나 끌 수 없습니다.
-3. 작업 중 불만이 생긴 뒤, 해당 프로젝트에서 `$angry-insight`(Codex) 또는 `/younsang-codex-plugin:angry-insight`(Claude Code)를 실행합니다.
+3. 작업 중 불만이 생긴 뒤, 해당 프로젝트에서 `$angry-insight`(Codex) 또는 `/younsang-agent-plugin:angry-insight`(Claude Code)를 실행합니다.
 
 Claude Code의 프롬프트 훅에는 turn ID가 없어서, 직전 답변은 프롬프트 텍스트와 수집 시각으로 대화 기록에서 찾습니다. 같은 문장을 짧은 간격으로 반복해 보내면 다른 위치를 찾을 수 있습니다. 런타임별 세부 차이는 [`providers/claude.md`](../skills/angry-insight/providers/claude.md)와 [`providers/codex.md`](../skills/angry-insight/providers/codex.md)를 참고하세요.
 

@@ -1,2 +1,2 @@
-[plugins."younsang-codex-plugin@younsang-codex-plugins"]
+[plugins."younsang-agent-plugin@younsang-agent-plugins"]
 enabled = true

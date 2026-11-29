@@ -1,11 +1,11 @@
 {
-  "name": "younsang-codex-plugins",
+  "name": "younsang-agent-plugins",
   "interface": {
-    "displayName": "Younsang Codex Plugins"
+    "displayName": "Younsang Agent Plugins"
   },
   "plugins": [
     {
-      "name": "younsang-codex-plugin",
+      "name": "younsang-agent-plugin",
       "source": {
         "source": "local",
         "path": "./"

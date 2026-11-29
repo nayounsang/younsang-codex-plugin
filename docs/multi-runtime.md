@@ -55,5 +55,5 @@
   스킬을 추가하거나 삭제할 때 저장소 루트에서
   `python3 scripts/sync-claude-manifest.py`를 실행해 배열을 갱신합니다.
   CI는 `--check`로 갱신 누락을 검사합니다. 이후
-  `claude --plugin-dir . plugin details younsang-codex-plugin`으로 인식된 스킬
+  `claude --plugin-dir . plugin details younsang-agent-plugin`으로 인식된 스킬
   목록을 확인합니다.
