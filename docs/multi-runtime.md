@@ -51,7 +51,9 @@
   같은 세션의 중복 수집 병합은 건너뜁니다.
 - Claude Code는 `skills/<name>/SKILL.md` 한 단계만 자동으로 찾습니다.
   `skills/write-pr-content/<child>/`처럼 중첩된 스킬은
-  `.claude-plugin/plugin.json`의 `skills` 배열에 디렉터리를 하나씩 등록해야
-  합니다. 중첩 스킬을 추가하거나 삭제할 때 이 배열도 함께 고치고,
+  `.claude-plugin/plugin.json`의 `skills` 배열에 등록해야 합니다. 중첩
+  스킬을 추가하거나 삭제할 때 저장소 루트에서
+  `python3 scripts/sync-claude-manifest.py`를 실행해 배열을 갱신합니다.
+  CI는 `--check`로 갱신 누락을 검사합니다. 이후
   `claude --plugin-dir . plugin details younsang-codex-plugin`으로 인식된 스킬
   목록을 확인합니다.

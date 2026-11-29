@@ -22,8 +22,9 @@
    `.claude-plugin/plugin.json`에 유지한다. 스킬 본문은 런타임 중립으로 쓰고,
    런타임별 내용·metadata·코드는 [동시 지원 구조](multi-runtime.md)의 어댑터
    규칙을 따른다. 스킬을
-   추가할 때는 특별한 manifest 변경이 필요하지 않으며, `skills` 경로가
-   전체 스킬 디렉터리를 가리키는지 확인한다.
+   추가할 때는 `skills` 경로가 전체 스킬 디렉터리를 가리키는지 확인한다.
+   중첩 스킬을 추가하거나 삭제하면 `python3 scripts/sync-claude-manifest.py`로
+   Claude manifest를 갱신한다.
 
 6. 변경 후 Codex의 내장 `validate_plugin`과 `claude plugin validate .` 검증을
    실행하고, 변경된 스킬의
