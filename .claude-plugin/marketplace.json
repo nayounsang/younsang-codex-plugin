@@ -1,0 +1,14 @@
+{
+  "name": "younsang-codex-plugins",
+  "owner": {
+    "name": "Younsang"
+  },
+  "plugins": [
+    {
+      "name": "younsang-codex-plugin",
+      "source": "./",
+      "description": "A curated bundle of super useful agent skills for software engineering.",
+      "category": "development"
+    }
+  ]
+}
