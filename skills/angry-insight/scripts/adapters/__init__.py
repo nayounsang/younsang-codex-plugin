@@ -17,6 +17,7 @@ def get(name: str | None):
     return ADAPTERS.get(name or DEFAULT, ADAPTERS[DEFAULT])
 
 
-def env_names(kind: str) -> list[str]:
-    """Return every adapter's environment variable name for ``root`` or ``data``."""
-    return [getattr(adapter, f"PLUGIN_{kind.upper()}_ENV") for adapter in ADAPTERS.values()]
+def env_names(kind: str, prefer: str | None = None) -> list[str]:
+    """Return every adapter's variable name for ``root`` or ``data``, ``prefer`` first."""
+    ordered = sorted(ADAPTERS.values(), key=lambda adapter: adapter.NAME != prefer)
+    return [getattr(adapter, f"PLUGIN_{kind.upper()}_ENV") for adapter in ordered]

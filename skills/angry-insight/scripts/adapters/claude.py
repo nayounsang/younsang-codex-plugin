@@ -64,7 +64,11 @@ def previous_response(record: dict[str, Any], transcript: Path) -> tuple[str | N
         if captured is None or stamp is None or stamp >= captured - CLOCK_SLACK:
             anchor = index
             break
-    candidates = entries[:anchor] if anchor is not None else entries
+    if anchor is None:
+        # Never guess: an unmatched prompt (e.g. a slash command stored as markup)
+        # would otherwise borrow an unrelated reply from the transcript tail.
+        return None, False
+    candidates = entries[:anchor]
     blocks: list[str] = []
     for entry in reversed(candidates):
         if _is_prompt(entry):

@@ -24,8 +24,13 @@ import adapters
 RETENTION = dt.timedelta(days=30)
 
 
+SELECTED_RUNTIME: str | None = None
+
+
 def data_root() -> Path:
-    value = next((os.environ[name] for name in adapters.env_names("data") if os.environ.get(name)), None)
+    # Prefer the selected runtime's variable: hooks may inherit the other runtime's env.
+    names = adapters.env_names("data", prefer=SELECTED_RUNTIME)
+    value = next((os.environ[name] for name in names if os.environ.get(name)), None)
     if not value:
         raise RuntimeError("Plugin data directory is unavailable; run from a plugin hook or pass --data-dir.")
     return Path(value).expanduser()
@@ -359,6 +364,8 @@ def main() -> int:
     commands.add_parser("expire")
     commands.add_parser("session-start")
     args = parser.parse_args()
+    global SELECTED_RUNTIME
+    SELECTED_RUNTIME = args.runtime
     try:
         if args.data_dir:
             data_dir = Path(args.data_dir).expanduser()
