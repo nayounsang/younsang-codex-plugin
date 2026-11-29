@@ -13,9 +13,11 @@ Codex가 요청을 놓치거나 같은 실수를 반복해 답답했던 경험�
 
 ## 2. 시작하기
 
-1. 플러그인을 설치하고 Codex CLI에서 `/hooks`를 실행합니다.
-2. Angry Insight의 프롬프트 수집(`UserPromptSubmit`) 및 세션 준비(`SessionStart`) 훅을 검토하고 신뢰한 뒤 새 Codex 세션을 시작합니다.
-3. Codex 작업 중 불만이 생긴 뒤, 해당 프로젝트에서 `$angry-insight`를 실행합니다.
+1. 플러그인을 설치하고 `/hooks`를 실행합니다.
+2. Angry Insight의 프롬프트 수집(`UserPromptSubmit`) 및 세션 준비(`SessionStart`) 훅을 검토하고 신뢰한 뒤 새 세션을 시작합니다. Claude Code에서는 `/plugin`에서 플러그인이 활성화되어 있는지도 확인합니다.
+3. 작업 중 불만이 생긴 뒤, 해당 프로젝트에서 `$angry-insight`(Codex) 또는 `/angry-insight`(Claude Code)를 실행합니다.
+
+Claude Code의 프롬프트 훅에는 turn ID가 없어서, 직전 답변은 프롬프트 텍스트와 수집 시각으로 대화 기록에서 찾습니다. 같은 문장을 짧은 간격으로 반복해 보내면 다른 위치를 찾을 수 있습니다. 런타임별 세부 차이는 [`providers/claude.md`](../skills/angry-insight/providers/claude.md)와 [`providers/codex.md`](../skills/angry-insight/providers/codex.md)를 참고하세요.
 
 훅을 신뢰하면 프롬프트가 프로젝트별로 로컬 수집됩니다. `$angry-insight`를 명시적으로 실행하면 스킬은 현재 프로젝트에서 아직 분석하지 않은 내용만 확인합니다. 일반적인 기능 질문에는 분석·분류·사례 저장을 시작하지 않습니다. 신뢰된 훅의 프롬프트 수집과 세션 정리는 계속 동작합니다.
 
