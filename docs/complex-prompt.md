@@ -10,7 +10,7 @@
 
 ### 이 marketplace의 스킬로 설치
 
-Codex CLI에서는 `$younsang-agent-plugin:complex-prompt`, Claude Code에서는 `/younsang-agent-plugin:complex-prompt`를 실행해 이 marketplace의 설치 스킬을 요청합니다. 스킬이 현재 런타임에 맞는 설치 절차를 따릅니다.
+Codex CLI에서는 `$younsang-agent-plugin:complex-prompt`, Claude Code에서는 `/younsang-agent-plugin:complex-prompt`를 실행해 이 marketplace의 설치 스킬을 요청합니다. 설치 대상 런타임을 명시하면 스킬이 그 런타임에 설치하고, 지정하지 않으면 현재 에이전트의 런타임을 기본값으로 사용합니다.
 
 ### 설치 명령으로 직접 설치
 

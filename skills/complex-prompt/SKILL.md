@@ -5,7 +5,7 @@ description: Install or update Complex Prompt for Codex CLI or Claude Code when 
 
 # Complex Prompt
 
-When the user asks to install or update Complex Prompt, follow the provider note for the current agent: [Codex](providers/codex.md) or [Claude Code](providers/claude.md). For questions about Complex Prompt or help using it, explain without installing it.
+When the user asks to install or update Complex Prompt, follow the provider note for the explicitly requested target runtime, even if it differs from the current agent: [Codex CLI](providers/codex.md) or [Claude Code](providers/claude.md). If the user does not name a target, use the current agent's runtime. The Codex app is unsupported; explain this and do not install if the user targets it. For questions about Complex Prompt or help using it, explain without installing it.
 
 Before running an installer command, confirm `node --version` is 24 or later and `npm --version` succeeds. For installation, also confirm the provider's CLI is available. If a requirement is missing, stop and tell the user what is missing.
 

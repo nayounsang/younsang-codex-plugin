@@ -136,7 +136,7 @@ Codex CLI와 Claude Code에서 복잡한 작업, 리서치, 문서 작성 요청
 
 #### 설치
 
-Codex에서는 `$younsang-agent-plugin:complex-prompt`, Claude Code에서는 `/younsang-agent-plugin:complex-prompt`로 이 marketplace의 스킬에 설치를 요청하거나, 사용 중인 런타임에 맞는 명령을 실행하세요.
+Codex에서는 `$younsang-agent-plugin:complex-prompt`, Claude Code에서는 `/younsang-agent-plugin:complex-prompt`로 이 marketplace의 스킬에 설치를 요청하세요. 설치 대상 런타임을 명시하면 그 런타임에 설치하고, 생략하면 현재 에이전트의 런타임을 사용합니다. 직접 설치하려면 아래에서 대상 런타임의 명령을 실행하세요.
 
 Node.js 24 이상과 npm이 필요합니다.
 
