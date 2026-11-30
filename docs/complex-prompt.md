@@ -57,3 +57,19 @@ $complex-prompt 결제 기능을 조사하고 구현 요청 문서를 작성해�
 4. 요청이 준비되면 `Submit`을 눌러 문서 내용을 현재 CLI 에이전트에 전달하고 실행합니다.
 
 자세한 사용 안내는 [Complex Prompt 저장소의 README](https://github.com/nayounsang/complex-prompt#readme)를 참고하세요.
+
+## 5. 설치 제거
+
+Complex Prompt가 설치한 hook과 스킬을 제거하려면 사용 중인 런타임에 맞는 명령을 실행합니다. 다른 사용자의 hook과 설정은 그대로 둡니다.
+
+Codex CLI:
+
+```bash
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove
+```
+
+Claude Code:
+
+```bash
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove --claude
+```
