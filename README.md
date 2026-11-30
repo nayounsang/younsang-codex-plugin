@@ -128,18 +128,23 @@ Codex 스킬이 잘 돌아가는지 평가 계획을 세워 테스트하세요.
   캡처 파일을 함께 정리합니다.
 - 자세한 것은 [`docs/write-pr-content.md`](docs/write-pr-content.md)를 참고하세요.
 
-### [codex-complex-prompt](https://github.com/nayounsang/codex-complex-prompt)
+### [Complex Prompt](https://github.com/nayounsang/complex-prompt)
 
-문서 작업, 리서치 뿐만 아니라 프롬프트까지 직접 작성하고 AI와 함께 검토 가능한 에디터를 제공합니다. 그림, 다이어그래까지 제공하는 마크다운 에디터로 피드백 루프가 긴 채팅 대신 Codex에서 복잡한 작업을 해보세요.
+문서 작업, 리서치 뿐만 아니라 프롬프트까지 직접 작성하고 AI와 함께 검토 가능한 에디터를 제공합니다. 그림, 다이어그래까지 제공하는 마크다운 에디터로 피드백 루프가 긴 채팅 대신 Codex CLI와 Claude Code에서 복잡한 작업을 해보세요.
 
 - 자세한 내용은 [`docs/complex-prompt.md`](docs/complex-prompt.md)를 참고하세요.
 
 #### 설치
 
-다음 명령을 실행하거나 Codex CLI에서 `$install-complex-prompt` 스킬을 요청하세요.
+Codex CLI에서는 `$younsang-agent-plugin:complex-prompt`, Claude Code에서는 `/younsang-agent-plugin:complex-prompt`로 스킬에 설치를 요청하세요. 설치 대상을 명시하면 그 런타임을 사용하고, 생략하면 현재 런타임을 사용합니다.
+
+Node.js 24 이상과 npm이 필요합니다.
 
 ```bash
-npx @codex-complex-prompt/cli-bridge hook install
+# Codex CLI
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install
+# Claude Code
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --claude
 ```
 
 ### `angry-insight`
