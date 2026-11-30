@@ -130,13 +130,13 @@ Codex 스킬이 잘 돌아가는지 평가 계획을 세워 테스트하세요.
 
 ### [Complex Prompt](https://github.com/nayounsang/complex-prompt)
 
-Codex CLI와 Claude Code에서 복잡한 작업, 리서치, 문서 작성 요청을 브라우저 에디터에서 작성하고 에이전트 피드백을 반영해 검토할 수 있습니다. Codex App은 지원하지 않습니다.
+문서 작업, 리서치 뿐만 아니라 프롬프트까지 직접 작성하고 AI와 함께 검토 가능한 에디터를 제공합니다. 그림, 다이어그래까지 제공하는 마크다운 에디터로 피드백 루프가 긴 채팅 대신 Codex CLI와 Claude Code에서 복잡한 작업을 해보세요.
 
 - 자세한 내용은 [`docs/complex-prompt.md`](docs/complex-prompt.md)를 참고하세요.
 
 #### 설치
 
-Codex에서는 `$younsang-agent-plugin:complex-prompt`, Claude Code에서는 `/younsang-agent-plugin:complex-prompt`로 이 marketplace의 스킬에 설치를 요청하세요. 설치 대상 런타임을 명시하면 그 런타임에 설치하고, 생략하면 현재 에이전트의 런타임을 사용합니다. 직접 설치하려면 아래에서 대상 런타임의 명령을 실행하세요.
+Codex CLI에서는 `$younsang-agent-plugin:complex-prompt`, Claude Code에서는 `/younsang-agent-plugin:complex-prompt`로 스킬에 설치를 요청하세요. 설치 대상을 명시하면 그 런타임을 사용하고, 생략하면 현재 런타임을 사용합니다.
 
 Node.js 24 이상과 npm이 필요합니다.
 
